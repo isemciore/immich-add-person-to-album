@@ -1,8 +1,9 @@
+# These value are random generated...
 serverUrl: http://immich-server:2283
 rules:
-    - albumId: ALBUM-UUID
-      personId: PERSON-UUID
-      apiKey: API-KEY
-    - albumId: ALBUM-UUID
-      personId: PERSON-UUID-IN-API-KEY-2
-      apiKey: API-KEY-2
+    - albumId: b62a4f8a-ae64-4833-a1f6-cb43a9adc967
+      personId: 577742e2-5dca-4daa-a65c-dc0428206551
+      apiKey: OPMChxFEPYtjmEyC75Hn8jz40ibRWZm1xoLHpJLwey
+    - albumId: 642b1cb6-79a9-4348-9061-61c8593298d5
+      personId: e14d122c-97d6-41da-a8cc-5f531e02c7fe
+      apiKey: wHTlX5dUiQODS6Jv4d0u1ow7g6LeY6PXMnbXSX1IY9

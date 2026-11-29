@@ -29,7 +29,14 @@ services:
     volumes:
       - ./config:/app/config:Z
     restart: "no"
-    
+
+    # Optional if skipping config file     
+    environment:
+      IMMICH_SERVER_URL: "http://immich-server:2283"
+      IMMICH_ALBUM_ID: "ALBUM_UUID"
+      IMMICH_PERSON_ID: "PERSON_UUID"
+      IMMICH_API_KEY: "API_KEY"
+
 networks:
   default:
   proxy:

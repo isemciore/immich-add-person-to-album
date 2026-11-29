@@ -73,9 +73,13 @@ jobs:
       - name: Create multi-platform tags
         env:
           COMMIT: ${{ github.sha }}
+          BUILD_NUMBER: ${{ github.run_number }}
         run: |
+          VERSION="$(date -u +%Y.%m.%d)-$BUILD_NUMBER"
+          
           docker buildx imagetools create \
             --tag "$IMAGE:latest" \
+            --tag "$IMAGE:$VERSION" \
             --tag "$IMAGE:$COMMIT" \
             "$IMAGE:$COMMIT-amd64" \
             "$IMAGE:$COMMIT-arm64"

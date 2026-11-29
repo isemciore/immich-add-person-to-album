@@ -33,8 +33,23 @@ fn subtract_one_day(timestamp: Option<String>) -> Option<String> {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("Initializing...");
 
-    let yaml = std::fs::read_to_string("config/config.yaml")?;
-    let mut config: Config = serde_yaml_ng::from_str(&yaml)?;
+    use std::{env, fs, io::ErrorKind};
+
+    let (mut config, using_env): (Config, bool) = match fs::read_to_string("config/config.yaml") {
+        Ok(yaml) => (serde_yaml_ng::from_str(&yaml)?, false),
+
+        Err(error) if error.kind() == ErrorKind::NotFound => (Config {
+            server_url: env::var("IMMICH_SERVER_URL")?,
+            rules: vec![Rule {
+                album_id: env::var("IMMICH_ALBUM_ID")?,
+                person_id: env::var("IMMICH_PERSON_ID")?,
+                api_key: env::var("IMMICH_API_KEY")?,
+                last_created_at: None,
+            }],
+        }, true),
+
+        Err(error) => return Err(error.into()),
+    };
 
     println!("Server: {}", config.server_url);
 
@@ -107,14 +122,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     // Serialize, then replace the config using a temporary file.
-    let options = serde_saphyr::ser_options! {
-        indent_step: 4,
-        compact_list_indent: false,
-    };
-    let updated_yaml = serde_saphyr::to_string_with_options(&config, options)?;
-    // let updated_yaml = serde_yaml_ng::to_string(&config)?;
-    std::fs::write("config/config.yaml.tmp", updated_yaml)?;
-    std::fs::rename("config/config.yaml.tmp", "config/config.yaml")?;
+    if !using_env {
+        let options = serde_saphyr::ser_options! {
+            indent_step: 4,
+            compact_list_indent: false,
+        };
+        let updated_yaml = serde_saphyr::to_string_with_options(&config, options)?;
+
+        std::fs::write("config/config.yaml.tmp", updated_yaml)?;
+        std::fs::rename("config/config.yaml.tmp", "config/config.yaml")?;
+    }
 
     Ok(())
 }

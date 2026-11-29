@@ -19,7 +19,6 @@ pub struct AssetPage {
 pub struct Asset {
     pub id: String,
     pub created_at: String,
-//     pub updated_at: String,
 }
 
 pub fn search_assets(
@@ -51,16 +50,6 @@ pub fn search_assets(
     if let Some(cursor) = cursor {
         body["cursor"] = json!(cursor);
     }
-
-    /*
-        client
-        .post(url)
-        .header("x-api-key", api_key)
-        .json(&body)
-        .send()?
-        .error_for_status()?
-        .json::<SearchResponse>()
-    */
 
     let response = client
         .post(url)
