@@ -10,7 +10,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE: ghcr.io/ezyw/immich-person-to-album
+  IMAGE: ghcr.io/isemciore/immich-person-to-album
 
 concurrency:
   group: docker-${{ github.ref }}
