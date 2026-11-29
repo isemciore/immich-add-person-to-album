@@ -51,6 +51,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Err(error) => return Err(error.into()),
     };
 
+    if using_env {
+        println!("Missing config/config.yaml, defaulting to env variables");
+    }
+
     println!("Server: {}", config.server_url);
 
     for rule in &config.rules {
