@@ -25,7 +25,7 @@ services:
     ... (Your immich config)
 
   immich-person-to-album:
-    image: ghcr.io/ezyw/immich-person-to-album:latest
+    image: ghcr.io/isemciore/immich-person-to-album:latest
     volumes:
       - ./config:/app/config:Z
     restart: "no"
